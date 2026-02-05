@@ -28,26 +28,40 @@ module TwentyOne
 
       return base.merge(game: nil) if game.nil?
 
+      state = game.state
+      dealer_cards = state["dealer"] || []
+      revealed = (game.phase == "finished")
+
+      masked_dealer_cards = mask_dealer_cards(dealer_cards, revealed: revealed)
+      dealer_total = revealed ? TwentyOne::Engine.hand_total(dealer_cards) : nil
+
       base.merge(
         game: {
           phase: game.phase,
           current_position: game.current_position,
           turn_ends_at: game.turn_ends_at&.iso8601,
           dealer: {
-            cards: game.state["dealer"],
-            total: TwentyOne::Engine.hand_total(game.state["dealer"])
+            cards: masked_dealer_cards,
+            total: dealer_total
           },
-          players: game.state["players"].map do |pos, cards|
+          players: (state["players"] || {}).map do |pos, cards|
             {
               position: pos.to_i,
               user: table.seats.find_by(position: pos.to_i)&.user&.name,
               cards: cards,
               total: TwentyOne::Engine.hand_total(cards),
-              done: game.state.dig("finished_players", pos) == true
+              done: state.dig("finished_players", pos) == true
             }
           end.sort_by { |p| p[:position] }
         }
       )
     end
+
+    def self.mask_dealer_cards(cards, revealed:)
+      return cards if revealed
+      return cards if cards.length <= 1
+      [cards.first, "??"] + cards.drop(2)
+    end
+    private_class_method :mask_dealer_cards
   end
 end

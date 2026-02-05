@@ -46,7 +46,7 @@ module Api
 
             TwentyOne::Broadcaster.broadcast_table!(table)
 
-            render json: serialize_game(table, game), status: :ok
+            render json: TwentyOne::Broadcaster.serialize(table), status: :ok
         end
 
         def action
@@ -100,9 +100,10 @@ module Api
                 )
             end
 
-                TwentyOne::Broadcaster.broadcast_table!(table)
+            TwentyOne::Broadcaster.broadcast_table!(table)
 
-            render json: serialize_game(table, game.reload), status: :ok
+            render json: TwentyOne::Broadcaster.serialize(table), status: :ok
+
         end
 
         private
