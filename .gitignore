@@ -1,0 +1,65 @@
+# ----------------------------
+# Ruby / Rails
+# ----------------------------
+*.rbc
+*.gem
+.bundle
+vendor/bundle
+
+# ----------------------------
+# Rails runtime files
+# ----------------------------
+log/*
+tmp/*
+storage/*
+public/assets
+public/packs
+.byebug_history
+
+# Keep directory structure
+!log/.keep
+!tmp/.keep
+!storage/.keep
+
+# ----------------------------
+# Database
+# ----------------------------
+db/*.sqlite3
+db/*.sqlite3-journal
+db/*.sqlite3-*
+
+# ----------------------------
+# Environment & secrets
+# ----------------------------
+.env
+.env.*
+config/master.key
+config/credentials/*.key
+
+# ----------------------------
+# Node / JS (Webpacker / esbuild / Vite)
+# ----------------------------
+node_modules
+yarn-error.log
+npm-debug.log*
+pnpm-debug.log*
+
+# ----------------------------
+# Build artifacts
+# ----------------------------
+coverage/
+spec/reports/
+.DS_Store
+
+# ----------------------------
+# IDE / Editor
+# ----------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ----------------------------
+# OS
+# ----------------------------
+Thumbs.db

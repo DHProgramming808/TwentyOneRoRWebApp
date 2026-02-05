@@ -20,7 +20,8 @@ gem "jbuilder"
 gem "redis", "~> 5.0"
 # Add bcrpyt
 gem "bcrypt", "~> 3.1"
-
+# Add jwt
+gem "jwt", "~> 2.8"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
@@ -57,6 +58,9 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # env variables from .env files
+  gem "dotenv-rails"
 end
 
 group :development do
