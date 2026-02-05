@@ -1379,3 +1379,38 @@ Started HEAD "/cable" for ::1 at 2026-02-05 08:16:27 -0500
 Started HEAD "/cable"[non-WebSocket] for ::1 at 2026-02-05 08:16:27 -0500
 Failed to upgrade to WebSocket (REQUEST_METHOD: HEAD, HTTP_CONNECTION: , HTTP_UPGRADE: )
 Finished "/cable"[non-WebSocket] for ::1 at 2026-02-05 08:16:27 -0500
+[dotenv] Set [36mJWT_SECRET[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/play" for 127.0.0.1 at 2026-02-05 08:26:39 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Processing by PlayController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering play/index.html.erb within layouts/application
+  Rendered play/index.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 12.2ms | GC: 0.0ms)
+Completed 200 OK in 29ms (Views: 16.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Unable to resolve '/Homesite_homepage_background.png' for missing asset 'Homesite_homepage_background.png' in application.css
+Started GET "/play" for 127.0.0.1 at 2026-02-05 08:27:36 -0500
+Processing by PlayController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering play/index.html.erb within layouts/application
+  Rendered play/index.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.2ms | GC: 0.0ms)
+Completed 200 OK in 11ms (Views: 10.9ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/Homesite_homepage_background.png" for 127.0.0.1 at 2026-02-05 08:27:37 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/Homesite_homepage_background.png"):
+  
+Started GET "/play" for 127.0.0.1 at 2026-02-05 08:30:03 -0500
+Processing by PlayController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering play/index.html.erb within layouts/application
+  Rendered play/index.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.0ms | GC: 0.1ms)
+Completed 200 OK in 3ms (Views: 2.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.1ms)
+
+
