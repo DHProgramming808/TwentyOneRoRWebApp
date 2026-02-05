@@ -7,6 +7,9 @@ Rails.application.routes.draw do
       post :join, on: :collection
 
       post "seats/:position/claim", to: "seats#claim"
+
+      post :start, to: "games#start"
+      post :action, to: "games#action"
     end
   end
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_05_101832) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_05_125236) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -22,6 +22,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_05_101832) do
     t.bigint "user_id"
     t.index ["table_id"], name: "index_seats_on_table_id"
     t.index ["user_id"], name: "index_seats_on_user_id"
+  end
+
+  create_table "table_games", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "current_position"
+    t.string "phase"
+    t.datetime "started_at"
+    t.jsonb "state"
+    t.bigint "table_id", null: false
+    t.datetime "turn_ends_at"
+    t.datetime "updated_at", null: false
+    t.index ["table_id"], name: "index_table_games_on_table_id"
   end
 
   create_table "table_memberships", force: :cascade do |t|
@@ -52,6 +64,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_05_101832) do
 
   add_foreign_key "seats", "tables"
   add_foreign_key "seats", "users"
+  add_foreign_key "table_games", "tables"
   add_foreign_key "table_memberships", "tables"
   add_foreign_key "table_memberships", "users"
 end

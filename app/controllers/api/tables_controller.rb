@@ -1,6 +1,7 @@
 module Api
   class TablesController < BaseController
-    # Requires Authorization: Bearer <jwt>
+    include TableSerialization
+
     before_action :authenticate_user!
 
     def create
@@ -24,7 +25,7 @@ module Api
     end
 
     def show
-      table = Table.find_by!(code: params[:id].to_s.upcase)
+      table = Table.find_by!(code: params[:code].to_s.upcase)
       render json: serialize_table(table), status: :ok
     end
 
@@ -36,20 +37,6 @@ module Api
       (1..table.seat_limit).each do |pos|
         table.seats.create!(position: pos)
       end
-    end
-
-    def serialize_table(table)
-      {
-        code: table.code,
-        seat_limit: table.seat_limit,
-        status: table.status,
-        seats: table.seats.order(:position).map do |seat|
-          {
-            position: seat.position,
-            user: seat.user&.name
-          }
-        end
-      }
     end
   end
 end
