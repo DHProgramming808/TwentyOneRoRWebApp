@@ -21,7 +21,7 @@ gem "redis", "~> 5.0"
 # Add bcrpyt
 gem "bcrypt", "~> 3.1"
 # Add jwt
-gem "jwt", "~> 2.8"
+gem "jwt", "~> 3.1"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
