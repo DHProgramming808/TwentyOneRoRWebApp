@@ -1,0 +1,860 @@
+Started POST "/api/tables" for 127.0.0.1 at 2026-02-05 04:38:10 -0500
+  
+ActiveRecord::ConnectionNotEstablished (connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: No such file or directory
+	Is the server running locally and accepting connections on that socket?
+connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: No such file or directory
+	Is the server running locally and accepting connections on that socket?
+connection to server on socket "/tmp/.s.PGSQL.5432" failed: No such file or directory
+	Is the server running locally and accepting connections on that socket?
+)
+Caused by: PG::ConnectionBad (connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: No such file or directory
+	Is the server running locally and accepting connections on that socket?
+connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: No such file or directory
+	Is the server running locally and accepting connections on that socket?
+connection to server on socket "/tmp/.s.PGSQL.5432" failed: No such file or directory
+	Is the server running locally and accepting connections on that socket?
+)
+
+Information for: ActiveRecord::ConnectionNotEstablished (connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: No such file or directory
+	Is the server running locally and accepting connections on that socket?
+connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: No such file or directory
+	Is the server running locally and accepting connections on that socket?
+connection to server on socket "/tmp/.s.PGSQL.5432" failed: No such file or directory
+	Is the server running locally and accepting connections on that socket?
+):
+  
+activerecord (8.1.2) lib/active_record/connection_adapters/postgresql_adapter.rb:69:in 'ActiveRecord::ConnectionAdapters::PostgreSQLAdapter.new_client'
+activerecord (8.1.2) lib/active_record/connection_adapters/postgresql_adapter.rb:960:in 'ActiveRecord::ConnectionAdapters::PostgreSQLAdapter#connect'
+activerecord (8.1.2) lib/active_record/connection_adapters/postgresql_adapter.rb:972:in 'ActiveRecord::ConnectionAdapters::PostgreSQLAdapter#reconnect'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract_adapter.rb:719:in 'block (2 levels) in ActiveRecord::ConnectionAdapters::AbstractAdapter#reconnect!'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract_adapter.rb:1290:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#attempt_configure_connection'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract_adapter.rb:716:in 'block in ActiveRecord::ConnectionAdapters::AbstractAdapter#reconnect!'
+activesupport (8.1.2) lib/active_support/concurrency/null_lock.rb:9:in 'ActiveSupport::Concurrency::NullLock#synchronize'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract_adapter.rb:715:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#reconnect!'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract_adapter.rb:830:in 'block in ActiveRecord::ConnectionAdapters::AbstractAdapter#verify!'
+activesupport (8.1.2) lib/active_support/concurrency/null_lock.rb:9:in 'ActiveSupport::Concurrency::NullLock#synchronize'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract_adapter.rb:817:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#verify!'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract_adapter.rb:839:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#connect!'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract_adapter.rb:1056:in 'block in ActiveRecord::ConnectionAdapters::AbstractAdapter#with_raw_connection'
+activesupport (8.1.2) lib/active_support/concurrency/null_lock.rb:9:in 'ActiveSupport::Concurrency::NullLock#synchronize'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract_adapter.rb:1055:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#with_raw_connection'
+activerecord (8.1.2) lib/active_record/connection_adapters/postgresql/quoting.rb:128:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::Quoting#quote_string'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract/quoting.rb:75:in 'ActiveRecord::ConnectionAdapters::Quoting#quote'
+activerecord (8.1.2) lib/active_record/connection_adapters/postgresql/quoting.rb:122:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::Quoting#quote'
+activerecord (8.1.2) lib/active_record/connection_adapters/postgresql/schema_statements.rb:1180:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::SchemaStatements#quoted_scope'
+activerecord (8.1.2) lib/active_record/connection_adapters/postgresql/schema_statements.rb:1157:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::SchemaStatements#data_source_sql'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract/schema_statements.rb:61:in 'ActiveRecord::ConnectionAdapters::SchemaStatements#table_exists?'
+activerecord (8.1.2) lib/active_record/schema_migration.rb:55:in 'block in ActiveRecord::SchemaMigration#create_table'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract/connection_pool.rb:463:in 'ActiveRecord::ConnectionAdapters::ConnectionPool#with_connection'
+activerecord (8.1.2) lib/active_record/schema_migration.rb:54:in 'ActiveRecord::SchemaMigration#create_table'
+activerecord (8.1.2) lib/active_record/migration.rb:1440:in 'ActiveRecord::Migrator#initialize'
+activerecord (8.1.2) lib/active_record/migration.rb:1288:in 'Class#new'
+activerecord (8.1.2) lib/active_record/migration.rb:1288:in 'ActiveRecord::MigrationContext#open'
+activerecord (8.1.2) lib/active_record/migration.rb:763:in 'block (2 levels) in ActiveRecord::Migration.pending_migrations'
+activerecord (8.1.2) lib/active_record/migration/pending_migration_connection.rb:8:in 'ActiveRecord::PendingMigrationConnection.with_temporary_pool'
+activerecord (8.1.2) lib/active_record/migration.rb:762:in 'block in ActiveRecord::Migration.pending_migrations'
+activerecord (8.1.2) lib/active_record/migration.rb:761:in 'Array#each'
+activerecord (8.1.2) lib/active_record/migration.rb:761:in 'ActiveRecord::Migration.pending_migrations'
+activerecord (8.1.2) lib/active_record/migration.rb:740:in 'ActiveRecord::Migration.check_pending_migrations'
+activerecord (8.1.2) lib/active_record/migration.rb:660:in 'block (2 levels) in ActiveRecord::Migration::CheckPending#call'
+activesupport (8.1.2) lib/active_support/file_update_checker.rb:88:in 'ActiveSupport::FileUpdateChecker#execute'
+activerecord (8.1.2) lib/active_record/migration.rb:665:in 'block in ActiveRecord::Migration::CheckPending#call'
+activerecord (8.1.2) lib/active_record/migration.rb:657:in 'Thread::Mutex#synchronize'
+activerecord (8.1.2) lib/active_record/migration.rb:657:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.2) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.2) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.2.1) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.2.1) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.2) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.2) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.1) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/remote_ip.rb:98:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.4) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.4) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.2) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.2) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.1) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.4) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/host_authorization.rb:143:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.2) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (7.2.0) lib/puma/configuration.rb:296:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (7.2.0) lib/puma/request.rb:103:in 'block in Puma::Request#handle_request'
+puma (7.2.0) lib/puma/thread_pool.rb:355:in 'Puma::ThreadPool#with_force_shutdown'
+puma (7.2.0) lib/puma/request.rb:102:in 'Puma::Request#handle_request'
+puma (7.2.0) lib/puma/server.rb:503:in 'Puma::Server#process_client'
+puma (7.2.0) lib/puma/server.rb:262:in 'block in Puma::Server#run'
+puma (7.2.0) lib/puma/thread_pool.rb:182:in 'block in Puma::ThreadPool#spawn_thread'
+
+Information for cause: PG::ConnectionBad (connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: No such file or directory
+	Is the server running locally and accepting connections on that socket?
+connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: No such file or directory
+	Is the server running locally and accepting connections on that socket?
+connection to server on socket "/tmp/.s.PGSQL.5432" failed: No such file or directory
+	Is the server running locally and accepting connections on that socket?
+):
+  
+pg-1.6.3-x86_64 (linux) lib/pg/connection.rb:944:in 'PG::Connection.connect_start'
+pg-1.6.3-x86_64 (linux) lib/pg/connection.rb:944:in 'PG::Connection.connect_to_hosts'
+pg-1.6.3-x86_64 (linux) lib/pg/connection.rb:871:in 'PG::Connection.new'
+pg-1.6.3-x86_64 (linux) lib/pg.rb:88:in 'PG.connect'
+activerecord (8.1.2) lib/active_record/connection_adapters/postgresql_adapter.rb:58:in 'ActiveRecord::ConnectionAdapters::PostgreSQLAdapter.new_client'
+activerecord (8.1.2) lib/active_record/connection_adapters/postgresql_adapter.rb:960:in 'ActiveRecord::ConnectionAdapters::PostgreSQLAdapter#connect'
+activerecord (8.1.2) lib/active_record/connection_adapters/postgresql_adapter.rb:972:in 'ActiveRecord::ConnectionAdapters::PostgreSQLAdapter#reconnect'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract_adapter.rb:719:in 'block (2 levels) in ActiveRecord::ConnectionAdapters::AbstractAdapter#reconnect!'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract_adapter.rb:1290:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#attempt_configure_connection'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract_adapter.rb:716:in 'block in ActiveRecord::ConnectionAdapters::AbstractAdapter#reconnect!'
+activesupport (8.1.2) lib/active_support/concurrency/null_lock.rb:9:in 'ActiveSupport::Concurrency::NullLock#synchronize'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract_adapter.rb:715:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#reconnect!'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract_adapter.rb:830:in 'block in ActiveRecord::ConnectionAdapters::AbstractAdapter#verify!'
+activesupport (8.1.2) lib/active_support/concurrency/null_lock.rb:9:in 'ActiveSupport::Concurrency::NullLock#synchronize'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract_adapter.rb:817:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#verify!'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract_adapter.rb:839:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#connect!'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract_adapter.rb:1056:in 'block in ActiveRecord::ConnectionAdapters::AbstractAdapter#with_raw_connection'
+activesupport (8.1.2) lib/active_support/concurrency/null_lock.rb:9:in 'ActiveSupport::Concurrency::NullLock#synchronize'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract_adapter.rb:1055:in 'ActiveRecord::ConnectionAdapters::AbstractAdapter#with_raw_connection'
+activerecord (8.1.2) lib/active_record/connection_adapters/postgresql/quoting.rb:128:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::Quoting#quote_string'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract/quoting.rb:75:in 'ActiveRecord::ConnectionAdapters::Quoting#quote'
+activerecord (8.1.2) lib/active_record/connection_adapters/postgresql/quoting.rb:122:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::Quoting#quote'
+activerecord (8.1.2) lib/active_record/connection_adapters/postgresql/schema_statements.rb:1180:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::SchemaStatements#quoted_scope'
+activerecord (8.1.2) lib/active_record/connection_adapters/postgresql/schema_statements.rb:1157:in 'ActiveRecord::ConnectionAdapters::PostgreSQL::SchemaStatements#data_source_sql'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract/schema_statements.rb:61:in 'ActiveRecord::ConnectionAdapters::SchemaStatements#table_exists?'
+activerecord (8.1.2) lib/active_record/schema_migration.rb:55:in 'block in ActiveRecord::SchemaMigration#create_table'
+activerecord (8.1.2) lib/active_record/connection_adapters/abstract/connection_pool.rb:463:in 'ActiveRecord::ConnectionAdapters::ConnectionPool#with_connection'
+activerecord (8.1.2) lib/active_record/schema_migration.rb:54:in 'ActiveRecord::SchemaMigration#create_table'
+activerecord (8.1.2) lib/active_record/migration.rb:1440:in 'ActiveRecord::Migrator#initialize'
+activerecord (8.1.2) lib/active_record/migration.rb:1288:in 'Class#new'
+activerecord (8.1.2) lib/active_record/migration.rb:1288:in 'ActiveRecord::MigrationContext#open'
+activerecord (8.1.2) lib/active_record/migration.rb:763:in 'block (2 levels) in ActiveRecord::Migration.pending_migrations'
+activerecord (8.1.2) lib/active_record/migration/pending_migration_connection.rb:8:in 'ActiveRecord::PendingMigrationConnection.with_temporary_pool'
+activerecord (8.1.2) lib/active_record/migration.rb:762:in 'block in ActiveRecord::Migration.pending_migrations'
+activerecord (8.1.2) lib/active_record/migration.rb:761:in 'Array#each'
+activerecord (8.1.2) lib/active_record/migration.rb:761:in 'ActiveRecord::Migration.pending_migrations'
+activerecord (8.1.2) lib/active_record/migration.rb:740:in 'ActiveRecord::Migration.check_pending_migrations'
+activerecord (8.1.2) lib/active_record/migration.rb:660:in 'block (2 levels) in ActiveRecord::Migration::CheckPending#call'
+activesupport (8.1.2) lib/active_support/file_update_checker.rb:88:in 'ActiveSupport::FileUpdateChecker#execute'
+activerecord (8.1.2) lib/active_record/migration.rb:665:in 'block in ActiveRecord::Migration::CheckPending#call'
+activerecord (8.1.2) lib/active_record/migration.rb:657:in 'Thread::Mutex#synchronize'
+activerecord (8.1.2) lib/active_record/migration.rb:657:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.2) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.2) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.2.1) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.2.1) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.2) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.2) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.1) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/remote_ip.rb:98:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.4) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.4) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.2) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.2) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.1) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.4) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/host_authorization.rb:143:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.2) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (7.2.0) lib/puma/configuration.rb:296:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (7.2.0) lib/puma/request.rb:103:in 'block in Puma::Request#handle_request'
+puma (7.2.0) lib/puma/thread_pool.rb:355:in 'Puma::ThreadPool#with_force_shutdown'
+puma (7.2.0) lib/puma/request.rb:102:in 'Puma::Request#handle_request'
+puma (7.2.0) lib/puma/server.rb:503:in 'Puma::Server#process_client'
+puma (7.2.0) lib/puma/server.rb:262:in 'block in Puma::Server#run'
+puma (7.2.0) lib/puma/thread_pool.rb:182:in 'block in Puma::ThreadPool#spawn_thread'
+  [1m[35m (104.6ms)[0m  [1m[35mCREATE DATABASE "tmp_twenty_one_skeleton_development" ENCODING = 'unicode' /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35mSQL (0.8ms)[0m  [1m[35mSET search_path TO public /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (136.3ms)[0m  [1m[35mCREATE DATABASE "tmp_twenty_one_skeleton_development" ENCODING = 'unicode' /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (46.5ms)[0m  [1m[35mCREATE DATABASE "tmp_twenty_one_skeleton_test" ENCODING = 'unicode' /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (8.3ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (8.3ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[34mSELECT pg_try_advisory_lock(2644806103378308135) /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (1.4ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-02-05 09:44:24.007632', '2026-02-05 09:44:24.007634') RETURNING "key" /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_advisory_unlock(2644806103378308135) /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='TmpTwentyOneSkeleton'*/[0m
+Started POST "/api/tables" for 127.0.0.1 at 2026-02-05 04:44:41 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+  
+KeyError (key not found: "REDIS_URL"):
+  
+config/cable.yml:14:in 'fetch'
+config/cable.yml:14:in '<main>'
+Started POST "/api/tables" for 127.0.0.1 at 2026-02-05 04:46:34 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+  
+ActionController::RoutingError (No route matches [POST] "/api/tables"):
+  
+Started POST "/api/tables" for 127.0.0.1 at 2026-02-05 05:00:30 -0500
+Processing by Api::TablesController#create as */*
+Can't verify CSRF token authenticity.
+Completed 422 Unprocessable Content in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+ActionController::InvalidAuthenticityToken (Can't verify CSRF token authenticity.):
+  
+actionpack (8.1.2) lib/action_controller/metal/request_forgery_protection.rb:321:in 'ActionController::RequestForgeryProtection::ProtectionMethods::Exception#handle_unverified_request'
+actionpack (8.1.2) lib/action_controller/metal/request_forgery_protection.rb:415:in 'ActionController::RequestForgeryProtection#handle_unverified_request'
+actionpack (8.1.2) lib/action_controller/metal/request_forgery_protection.rb:404:in 'ActionController::RequestForgeryProtection#verify_authenticity_token'
+activesupport (8.1.2) lib/active_support/callbacks.rb:362:in 'block in ActiveSupport::Callbacks::CallTemplate::MethodCall#make_lambda'
+activesupport (8.1.2) lib/active_support/callbacks.rb:179:in 'block in ActiveSupport::Callbacks::Filters::Before#call'
+actionpack (8.1.2) lib/abstract_controller/callbacks.rb:36:in 'block (2 levels) in <module:Callbacks>'
+activesupport (8.1.2) lib/active_support/callbacks.rb:180:in 'ActiveSupport::Callbacks::Filters::Before#call'
+activesupport (8.1.2) lib/active_support/callbacks.rb:560:in 'block in ActiveSupport::Callbacks::CallbackSequence#invoke_before'
+activesupport (8.1.2) lib/active_support/callbacks.rb:560:in 'Array#each'
+activesupport (8.1.2) lib/active_support/callbacks.rb:560:in 'ActiveSupport::Callbacks::CallbackSequence#invoke_before'
+activesupport (8.1.2) lib/active_support/callbacks.rb:119:in 'block in ActiveSupport::Callbacks#run_callbacks'
+activesupport (8.1.2) lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.2) lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'
+actionpack (8.1.2) lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'
+actionpack (8.1.2) lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'
+activesupport (8.1.2) lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'
+activesupport (8.1.2) lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'
+activesupport (8.1.2) lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'
+actionpack (8.1.2) lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'
+actionpack (8.1.2) lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'
+activerecord (8.1.2) lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'
+actionpack (8.1.2) lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'
+actionview (8.1.2) lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'
+actionpack (8.1.2) lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'
+actionpack (8.1.2) lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'
+actionpack (8.1.2) lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'
+actionpack (8.1.2) lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'
+actionpack (8.1.2) lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.2) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.2) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.2) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.2) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.2) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.2) lib/rails/engine/lazy_route_set.rb:60:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.4) lib/rack/tempfile_reaper.rb:20:in 'Rack::TempfileReaper#call'
+rack (3.2.4) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.4) lib/rack/conditional_get.rb:44:in 'Rack::ConditionalGet#call'
+rack (3.2.4) lib/rack/head.rb:15:in 'Rack::Head#call'
+actionpack (8.1.2) lib/action_dispatch/http/content_security_policy.rb:38:in 'ActionDispatch::ContentSecurityPolicy::Middleware#call'
+rack-session (2.1.1) lib/rack/session/abstract/id.rb:274:in 'Rack::Session::Abstract::Persisted#context'
+rack-session (2.1.1) lib/rack/session/abstract/id.rb:268:in 'Rack::Session::Abstract::Persisted#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/cookies.rb:708:in 'ActionDispatch::Cookies#call'
+activerecord (8.1.2) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.2) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.2) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.2.1) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.2.1) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.2) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.2) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.1) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/remote_ip.rb:98:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.4) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.4) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.2) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.2) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.1) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.4) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/host_authorization.rb:143:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.2) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (7.2.0) lib/puma/configuration.rb:296:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (7.2.0) lib/puma/request.rb:103:in 'block in Puma::Request#handle_request'
+puma (7.2.0) lib/puma/thread_pool.rb:355:in 'Puma::ThreadPool#with_force_shutdown'
+puma (7.2.0) lib/puma/request.rb:102:in 'Puma::Request#handle_request'
+puma (7.2.0) lib/puma/server.rb:503:in 'Puma::Server#process_client'
+puma (7.2.0) lib/puma/server.rb:262:in 'block in Puma::Server#run'
+puma (7.2.0) lib/puma/thread_pool.rb:182:in 'block in Puma::ThreadPool#spawn_thread'
+Started POST "/api/tables" for 127.0.0.1 at 2026-02-05 05:00:54 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Processing by Api::TablesController#create as */*
+Can't verify CSRF token authenticity.
+Completed 422 Unprocessable Content in 0ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+ActionController::InvalidAuthenticityToken (Can't verify CSRF token authenticity.):
+  
+actionpack (8.1.2) lib/action_controller/metal/request_forgery_protection.rb:321:in 'ActionController::RequestForgeryProtection::ProtectionMethods::Exception#handle_unverified_request'
+actionpack (8.1.2) lib/action_controller/metal/request_forgery_protection.rb:415:in 'ActionController::RequestForgeryProtection#handle_unverified_request'
+actionpack (8.1.2) lib/action_controller/metal/request_forgery_protection.rb:404:in 'ActionController::RequestForgeryProtection#verify_authenticity_token'
+activesupport (8.1.2) lib/active_support/callbacks.rb:362:in 'block in ActiveSupport::Callbacks::CallTemplate::MethodCall#make_lambda'
+activesupport (8.1.2) lib/active_support/callbacks.rb:179:in 'block in ActiveSupport::Callbacks::Filters::Before#call'
+actionpack (8.1.2) lib/abstract_controller/callbacks.rb:36:in 'block (2 levels) in <module:Callbacks>'
+activesupport (8.1.2) lib/active_support/callbacks.rb:180:in 'ActiveSupport::Callbacks::Filters::Before#call'
+activesupport (8.1.2) lib/active_support/callbacks.rb:560:in 'block in ActiveSupport::Callbacks::CallbackSequence#invoke_before'
+activesupport (8.1.2) lib/active_support/callbacks.rb:560:in 'Array#each'
+activesupport (8.1.2) lib/active_support/callbacks.rb:560:in 'ActiveSupport::Callbacks::CallbackSequence#invoke_before'
+activesupport (8.1.2) lib/active_support/callbacks.rb:119:in 'block in ActiveSupport::Callbacks#run_callbacks'
+activesupport (8.1.2) lib/active_support/callbacks.rb:141:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.2) lib/abstract_controller/callbacks.rb:266:in 'AbstractController::Callbacks#process_action'
+actionpack (8.1.2) lib/action_controller/metal/rescue.rb:36:in 'ActionController::Rescue#process_action'
+actionpack (8.1.2) lib/action_controller/metal/instrumentation.rb:76:in 'block in ActionController::Instrumentation#process_action'
+activesupport (8.1.2) lib/active_support/notifications.rb:210:in 'block in ActiveSupport::Notifications.instrument'
+activesupport (8.1.2) lib/active_support/notifications/instrumenter.rb:58:in 'ActiveSupport::Notifications::Instrumenter#instrument'
+activesupport (8.1.2) lib/active_support/notifications.rb:210:in 'ActiveSupport::Notifications.instrument'
+actionpack (8.1.2) lib/action_controller/metal/instrumentation.rb:75:in 'ActionController::Instrumentation#process_action'
+actionpack (8.1.2) lib/action_controller/metal/params_wrapper.rb:259:in 'ActionController::ParamsWrapper#process_action'
+activerecord (8.1.2) lib/active_record/railties/controller_runtime.rb:39:in 'ActiveRecord::Railties::ControllerRuntime#process_action'
+actionpack (8.1.2) lib/abstract_controller/base.rb:154:in 'AbstractController::Base#process'
+actionview (8.1.2) lib/action_view/rendering.rb:40:in 'ActionView::Rendering#process'
+actionpack (8.1.2) lib/action_controller/metal.rb:252:in 'ActionController::Metal#dispatch'
+actionpack (8.1.2) lib/action_controller/metal.rb:335:in 'ActionController::Metal.dispatch'
+actionpack (8.1.2) lib/action_dispatch/routing/route_set.rb:65:in 'ActionDispatch::Routing::RouteSet::Dispatcher#dispatch'
+actionpack (8.1.2) lib/action_dispatch/routing/route_set.rb:50:in 'ActionDispatch::Routing::RouteSet::Dispatcher#serve'
+actionpack (8.1.2) lib/action_dispatch/journey/router.rb:35:in 'block in ActionDispatch::Journey::Router#serve'
+actionpack (8.1.2) lib/action_dispatch/journey/router.rb:86:in 'block in ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.2) lib/action_dispatch/journey/router.rb:66:in 'Array#each'
+actionpack (8.1.2) lib/action_dispatch/journey/router.rb:66:in 'ActionDispatch::Journey::Router#recognize'
+actionpack (8.1.2) lib/action_dispatch/journey/router.rb:31:in 'ActionDispatch::Journey::Router#serve'
+actionpack (8.1.2) lib/action_dispatch/routing/route_set.rb:906:in 'ActionDispatch::Routing::RouteSet#call'
+railties (8.1.2) lib/rails/engine/lazy_route_set.rb:60:in 'Rails::Engine::LazyRouteSet#call'
+rack (3.2.4) lib/rack/tempfile_reaper.rb:20:in 'Rack::TempfileReaper#call'
+rack (3.2.4) lib/rack/etag.rb:29:in 'Rack::ETag#call'
+rack (3.2.4) lib/rack/conditional_get.rb:44:in 'Rack::ConditionalGet#call'
+rack (3.2.4) lib/rack/head.rb:15:in 'Rack::Head#call'
+actionpack (8.1.2) lib/action_dispatch/http/content_security_policy.rb:38:in 'ActionDispatch::ContentSecurityPolicy::Middleware#call'
+rack-session (2.1.1) lib/rack/session/abstract/id.rb:274:in 'Rack::Session::Abstract::Persisted#context'
+rack-session (2.1.1) lib/rack/session/abstract/id.rb:268:in 'Rack::Session::Abstract::Persisted#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/cookies.rb:708:in 'ActionDispatch::Cookies#call'
+activerecord (8.1.2) lib/active_record/migration.rb:671:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.2) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.2) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.2.1) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.2.1) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.2) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.2) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.1) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/remote_ip.rb:98:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.4) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.4) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.2) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.2) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.1) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.4) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/host_authorization.rb:143:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.2) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (7.2.0) lib/puma/configuration.rb:296:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (7.2.0) lib/puma/request.rb:103:in 'block in Puma::Request#handle_request'
+puma (7.2.0) lib/puma/thread_pool.rb:355:in 'Puma::ThreadPool#with_force_shutdown'
+puma (7.2.0) lib/puma/request.rb:102:in 'Puma::Request#handle_request'
+puma (7.2.0) lib/puma/server.rb:503:in 'Puma::Server#process_client'
+puma (7.2.0) lib/puma/server.rb:262:in 'block in Puma::Server#run'
+puma (7.2.0) lib/puma/thread_pool.rb:182:in 'block in Puma::ThreadPool#spawn_thread'
+Started POST "/api/tables" for 127.0.0.1 at 2026-02-05 05:02:19 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Processing by Api::TablesController#create as */*
+Can't verify CSRF token authenticity.
+Completed 500 Internal Server Error in 20ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (uninitialized constant Api::TablesController::User):
+  
+app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+Started POST "/api/tables" for 127.0.0.1 at 2026-02-05 05:04:15 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Processing by Api::TablesController#create as */*
+Can't verify CSRF token authenticity.
+Completed 500 Internal Server Error in 2ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (uninitialized constant Api::TablesController::User):
+  
+app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+Started POST "/api/tables" for 127.0.0.1 at 2026-02-05 05:06:47 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+  
+NoMethodError (undefined method 'respond_to' for class Api::BaseController):
+  
+app/controllers/api/base_controller.rb:9:in '<class:BaseController>'
+app/controllers/api/base_controller.rb:2:in '<module:Api>'
+app/controllers/api/base_controller.rb:1:in '<main>'
+app/controllers/api/tables_controller.rb:2:in '<module:Api>'
+app/controllers/api/tables_controller.rb:1:in '<main>'
+Started POST "/api/tables" for 127.0.0.1 at 2026-02-05 05:07:20 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Processing by Api::TablesController#create as */*
+Completed 500 Internal Server Error in 2ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (uninitialized constant Api::TablesController::User):
+  
+app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[35m (0.7ms)[0m  [1m[34mSELECT pg_try_advisory_lock(2644806103378308135) /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='TmpTwentyOneSkeleton'*/[0m
+Migrating to CreateUsers (20260205100910)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (12.3ms)[0m  [1m[35mCREATE TABLE "users" ("id" bigserial primary key, "name" character varying, "password_digest" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (6.0ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_name" ON "users" ("name") /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260205100910') RETURNING "version" /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*application='TmpTwentyOneSkeleton'*/[0m
+Migrating to CreateTables (20260205100935)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (7.0ms)[0m  [1m[35mCREATE TABLE "tables" ("id" bigserial primary key, "code" character varying, "seat_limit" integer, "status" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (3.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_tables_on_code" ON "tables" ("code") /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260205100935') RETURNING "version" /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*application='TmpTwentyOneSkeleton'*/[0m
+Migrating to CreateTableMemberships (20260205100950)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (18.9ms)[0m  [1m[35mCREATE TABLE "table_memberships" ("id" bigserial primary key, "table_id" bigint NOT NULL, "user_id" bigint NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_2c93595eb1"
+FOREIGN KEY ("table_id")
+  REFERENCES "tables" ("id")
+, CONSTRAINT "fk_rails_453c311805"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (5.4ms)[0m  [1m[35mCREATE INDEX "index_table_memberships_on_table_id" ON "table_memberships" ("table_id") /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (4.3ms)[0m  [1m[35mCREATE INDEX "index_table_memberships_on_user_id" ON "table_memberships" ("user_id") /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260205100950') RETURNING "version" /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*application='TmpTwentyOneSkeleton'*/[0m
+Migrating to CreateSeats (20260205101008)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (4.2ms)[0m  [1m[35mCREATE TABLE "seats" ("id" bigserial primary key, "table_id" bigint NOT NULL, "user_id" bigint NOT NULL, "position" integer, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_7b0ad82154"
+FOREIGN KEY ("table_id")
+  REFERENCES "tables" ("id")
+, CONSTRAINT "fk_rails_ff1a0875e3"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+) /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (2.9ms)[0m  [1m[35mCREATE INDEX "index_seats_on_table_id" ON "seats" ("table_id") /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (3.1ms)[0m  [1m[35mCREATE INDEX "index_seats_on_user_id" ON "seats" ("user_id") /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260205101008') RETURNING "version" /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_advisory_unlock(2644806103378308135) /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='TmpTwentyOneSkeleton'*/[0m
+Started POST "/api/tables" for 127.0.0.1 at 2026-02-05 05:15:45 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Processing by Api::TablesController#create as */*
+Completed 500 Internal Server Error in 10ms (ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+LoadError (cannot load such file -- bcrypt):
+  
+app/models/user.rb:2:in '<class:User>'
+app/models/user.rb:1:in '<main>'
+app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+Started POST "/api/tables" for 127.0.0.1 at 2026-02-05 05:17:42 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Processing by Api::TablesController#create as */*
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mUser Exists? (1.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."name" = 'Guest 90a59db8' LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("name", "password_digest", "created_at", "updated_at") VALUES ('Guest 90a59db8', '$2a$12$fgAQH2eWeq.dnfkoiXpwke11IfSTFY7gXnRMwoeIq05Cq/PMUcxNG', '2026-02-05 10:17:42.917887', '2026-02-05 10:17:42.917887') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mTRANSACTION (1.5ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/models/table.rb:22:in 'block in Table#ensure_code'
+  [1m[36mTable Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "tables" WHERE "tables"."code" = 'VG48C5' LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/models/table.rb:22:in 'block in Table#ensure_code'
+  [1m[36mCACHE Table Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "tables" WHERE "tables"."code" = 'VG48C5' LIMIT 1[0m
+  ↳ app/controllers/api/tables_controller.rb:7:in 'Api::TablesController#create'
+  [1m[36mTable Create (0.2ms)[0m  [1m[32mINSERT INTO "tables" ("code", "seat_limit", "status", "created_at", "updated_at") VALUES ('VG48C5', 7, 'lobby', '2026-02-05 10:17:42.927258', '2026-02-05 10:17:42.927258') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:7:in 'Api::TablesController#create'
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:7:in 'Api::TablesController#create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mTableMembership Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "table_memberships" WHERE "table_memberships"."user_id" = 1 AND "table_memberships"."table_id" = 1 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mTableMembership Create (0.7ms)[0m  [1m[32mINSERT INTO "table_memberships" ("table_id", "user_id", "created_at", "updated_at") VALUES (1, 1, '2026-02-05 10:17:42.940918', '2026-02-05 10:17:42.940918') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mTRANSACTION (1.5ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mSeat Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."table_id" = 1 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:43:in 'Api::TablesController#ensure_seat!'
+Completed 422 Unprocessable Content in 208ms (ActiveRecord: 15.8ms (8 queries, 1 cached) | GC: 0.1ms)
+
+
+  
+ActiveRecord::RecordInvalid (Validation failed: User must exist):
+  
+app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seat!'
+app/controllers/api/tables_controller.rb:45:in 'Range#each'
+app/controllers/api/tables_controller.rb:45:in 'Api::TablesController#ensure_seat!'
+app/controllers/api/tables_controller.rb:10:in 'Api::TablesController#create'
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_try_advisory_lock(2644806103378308135) /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='TmpTwentyOneSkeleton'*/[0m
+Migrating to MakeSeatUserOptional (20260205101832)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (0.9ms)[0m  [1m[35mALTER TABLE "seats" ALTER COLUMN "user_id" DROP NOT NULL /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260205101832') RETURNING "version" /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mTRANSACTION (1.7ms)[0m  [1m[35mCOMMIT /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_advisory_unlock(2644806103378308135) /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(2644806103378308135) /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_advisory_unlock(2644806103378308135) /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35mSQL (0.2ms)[0m  [1m[35mSET search_path TO "$user", public /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='TmpTwentyOneSkeleton'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO "$user", public /*application='TmpTwentyOneSkeleton'*/[0m
+Started POST "/api/tables" for 127.0.0.1 at 2026-02-05 05:21:18 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Processing by Api::TablesController#create as */*
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mUser Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."name" = 'Guest c9e760' LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("name", "password_digest", "created_at", "updated_at") VALUES ('Guest c9e760', '$2a$12$QGx3CQziQ0zuQfVxebCpP.m9p4Bwun6f6LAa/2ZomZEhsh6q0AJx.', '2026-02-05 10:21:18.262968', '2026-02-05 10:21:18.262968') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mTRANSACTION (1.5ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/models/table.rb:22:in 'block in Table#ensure_code'
+  [1m[36mTable Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "tables" WHERE "tables"."code" = 'POF1HF' LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/models/table.rb:22:in 'block in Table#ensure_code'
+  [1m[36mCACHE Table Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "tables" WHERE "tables"."code" = 'POF1HF' LIMIT 1[0m
+  ↳ app/controllers/api/tables_controller.rb:7:in 'Api::TablesController#create'
+  [1m[36mTable Create (0.2ms)[0m  [1m[32mINSERT INTO "tables" ("code", "seat_limit", "status", "created_at", "updated_at") VALUES ('POF1HF', 7, 'lobby', '2026-02-05 10:21:18.272134', '2026-02-05 10:21:18.272134') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:7:in 'Api::TablesController#create'
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:7:in 'Api::TablesController#create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mTableMembership Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "table_memberships" WHERE "table_memberships"."user_id" = 2 AND "table_memberships"."table_id" = 2 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mTableMembership Create (0.4ms)[0m  [1m[32mINSERT INTO "table_memberships" ("table_id", "user_id", "created_at", "updated_at") VALUES (2, 2, '2026-02-05 10:21:18.282454', '2026-02-05 10:21:18.282454') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mSeat Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."table_id" = 2 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:43:in 'Api::TablesController#ensure_seats!'
+Completed 422 Unprocessable Content in 200ms (ActiveRecord: 14.3ms (8 queries, 1 cached) | GC: 0.0ms)
+
+
+  
+ActiveRecord::RecordInvalid (Validation failed: User must exist):
+  
+app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+app/controllers/api/tables_controller.rb:45:in 'Range#each'
+app/controllers/api/tables_controller.rb:45:in 'Api::TablesController#ensure_seats!'
+app/controllers/api/tables_controller.rb:10:in 'Api::TablesController#create'
+Started POST "/api/tables" for 127.0.0.1 at 2026-02-05 05:22:08 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Processing by Api::TablesController#create as */*
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mUser Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."name" = 'Guest a32416' LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("name", "password_digest", "created_at", "updated_at") VALUES ('Guest a32416', '$2a$12$KZK/qQnn.m8TckKdbaWUI.pDIbMejwFYIeeLtUt4g1LWb5sIQd1aC', '2026-02-05 10:22:08.792766', '2026-02-05 10:22:08.792766') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mTRANSACTION (1.5ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/models/table.rb:22:in 'block in Table#ensure_code'
+  [1m[36mTable Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "tables" WHERE "tables"."code" = 'RR6ECJ' LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/models/table.rb:22:in 'block in Table#ensure_code'
+  [1m[36mCACHE Table Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "tables" WHERE "tables"."code" = 'RR6ECJ' LIMIT 1[0m
+  ↳ app/controllers/api/tables_controller.rb:7:in 'Api::TablesController#create'
+  [1m[36mTable Create (0.2ms)[0m  [1m[32mINSERT INTO "tables" ("code", "seat_limit", "status", "created_at", "updated_at") VALUES ('RR6ECJ', 7, 'lobby', '2026-02-05 10:22:08.802704', '2026-02-05 10:22:08.802704') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:7:in 'Api::TablesController#create'
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:7:in 'Api::TablesController#create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mTableMembership Exists? (1.3ms)[0m  [1m[34mSELECT 1 AS one FROM "table_memberships" WHERE "table_memberships"."user_id" = 3 AND "table_memberships"."table_id" = 3 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mTableMembership Create (0.4ms)[0m  [1m[32mINSERT INTO "table_memberships" ("table_id", "user_id", "created_at", "updated_at") VALUES (3, 3, '2026-02-05 10:22:08.813774', '2026-02-05 10:22:08.813774') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mTRANSACTION (1.5ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mSeat Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."table_id" = 3 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:43:in 'Api::TablesController#ensure_seats!'
+Completed 422 Unprocessable Content in 196ms (ActiveRecord: 17.2ms (8 queries, 1 cached) | GC: 0.0ms)
+
+
+  
+ActiveRecord::RecordInvalid (Validation failed: User must exist):
+  
+app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+app/controllers/api/tables_controller.rb:45:in 'Range#each'
+app/controllers/api/tables_controller.rb:45:in 'Api::TablesController#ensure_seats!'
+app/controllers/api/tables_controller.rb:10:in 'Api::TablesController#create'
+Started POST "/api/tables" for 127.0.0.1 at 2026-02-05 05:25:05 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Processing by Api::TablesController#create as */*
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mUser Exists? (1.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."name" = 'Guest 0f4fc6' LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("name", "password_digest", "created_at", "updated_at") VALUES ('Guest 0f4fc6', '$2a$12$yQSLIFiT4Mpum/6SCEdtm..hhNFKRu7tkGInoJK4fYOo3e0.Ryfue', '2026-02-05 10:25:06.130340', '2026-02-05 10:25:06.130340') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mTRANSACTION (1.5ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/models/table.rb:22:in 'block in Table#ensure_code'
+  [1m[36mTable Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "tables" WHERE "tables"."code" = 'ZMZ7F8' LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/models/table.rb:22:in 'block in Table#ensure_code'
+  [1m[36mCACHE Table Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "tables" WHERE "tables"."code" = 'ZMZ7F8' LIMIT 1[0m
+  ↳ app/controllers/api/tables_controller.rb:7:in 'Api::TablesController#create'
+  [1m[36mTable Create (0.2ms)[0m  [1m[32mINSERT INTO "tables" ("code", "seat_limit", "status", "created_at", "updated_at") VALUES ('ZMZ7F8', 7, 'lobby', '2026-02-05 10:25:06.139618', '2026-02-05 10:25:06.139618') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:7:in 'Api::TablesController#create'
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:7:in 'Api::TablesController#create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mTableMembership Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "table_memberships" WHERE "table_memberships"."user_id" = 4 AND "table_memberships"."table_id" = 4 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mTableMembership Create (0.3ms)[0m  [1m[32mINSERT INTO "table_memberships" ("table_id", "user_id", "created_at", "updated_at") VALUES (4, 4, '2026-02-05 10:25:06.148022', '2026-02-05 10:25:06.148022') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mSeat Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."table_id" = 4 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:43:in 'Api::TablesController#ensure_seats!'
+Completed 422 Unprocessable Content in 190ms (ActiveRecord: 16.9ms (8 queries, 1 cached) | GC: 0.0ms)
+
+
+  
+ActiveRecord::RecordInvalid (Validation failed: User must exist):
+  
+app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+app/controllers/api/tables_controller.rb:45:in 'Range#each'
+app/controllers/api/tables_controller.rb:45:in 'Api::TablesController#ensure_seats!'
+app/controllers/api/tables_controller.rb:10:in 'Api::TablesController#create'
+Started POST "/api/tables" for 127.0.0.1 at 2026-02-05 05:26:50 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Processing by Api::TablesController#create as */*
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mUser Exists? (1.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."name" = 'Guest 6b96c1' LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("name", "password_digest", "created_at", "updated_at") VALUES ('Guest 6b96c1', '$2a$12$eDf15GG2nOq20G05RwiKjOSrH4v1Of73k2o0oYQTI/k8HMUIq0uq6', '2026-02-05 10:26:50.743788', '2026-02-05 10:26:50.743788') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mTRANSACTION (1.6ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/models/table.rb:22:in 'block in Table#ensure_code'
+  [1m[36mTable Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "tables" WHERE "tables"."code" = 'PTZM73' LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/models/table.rb:22:in 'block in Table#ensure_code'
+  [1m[36mCACHE Table Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "tables" WHERE "tables"."code" = 'PTZM73' LIMIT 1[0m
+  ↳ app/controllers/api/tables_controller.rb:7:in 'Api::TablesController#create'
+  [1m[36mTable Create (0.2ms)[0m  [1m[32mINSERT INTO "tables" ("code", "seat_limit", "status", "created_at", "updated_at") VALUES ('PTZM73', 7, 'lobby', '2026-02-05 10:26:50.755063', '2026-02-05 10:26:50.755063') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:7:in 'Api::TablesController#create'
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:7:in 'Api::TablesController#create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mTableMembership Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "table_memberships" WHERE "table_memberships"."user_id" = 5 AND "table_memberships"."table_id" = 5 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mTableMembership Create (0.4ms)[0m  [1m[32mINSERT INTO "table_memberships" ("table_id", "user_id", "created_at", "updated_at") VALUES (5, 5, '2026-02-05 10:26:50.764989', '2026-02-05 10:26:50.764989') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mSeat Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."table_id" = 5 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:43:in 'Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."position" = 1 AND "seats"."table_id" = 5 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Create (1.2ms)[0m  [1m[32mINSERT INTO "seats" ("table_id", "user_id", "position", "created_at", "updated_at") VALUES (5, NULL, 1, '2026-02-05 10:26:50.775460', '2026-02-05 10:26:50.775460') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."position" = 2 AND "seats"."table_id" = 5 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Create (0.2ms)[0m  [1m[32mINSERT INTO "seats" ("table_id", "user_id", "position", "created_at", "updated_at") VALUES (5, NULL, 2, '2026-02-05 10:26:50.781380', '2026-02-05 10:26:50.781380') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."position" = 3 AND "seats"."table_id" = 5 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Create (0.2ms)[0m  [1m[32mINSERT INTO "seats" ("table_id", "user_id", "position", "created_at", "updated_at") VALUES (5, NULL, 3, '2026-02-05 10:26:50.786212', '2026-02-05 10:26:50.786212') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."position" = 4 AND "seats"."table_id" = 5 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Create (0.2ms)[0m  [1m[32mINSERT INTO "seats" ("table_id", "user_id", "position", "created_at", "updated_at") VALUES (5, NULL, 4, '2026-02-05 10:26:50.790857', '2026-02-05 10:26:50.790857') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."position" = 5 AND "seats"."table_id" = 5 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Create (0.2ms)[0m  [1m[32mINSERT INTO "seats" ("table_id", "user_id", "position", "created_at", "updated_at") VALUES (5, NULL, 5, '2026-02-05 10:26:50.795447', '2026-02-05 10:26:50.795447') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."position" = 6 AND "seats"."table_id" = 5 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Create (0.2ms)[0m  [1m[32mINSERT INTO "seats" ("table_id", "user_id", "position", "created_at", "updated_at") VALUES (5, NULL, 6, '2026-02-05 10:26:50.800110', '2026-02-05 10:26:50.800110') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."position" = 7 AND "seats"."table_id" = 5 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Create (0.2ms)[0m  [1m[32mINSERT INTO "seats" ("table_id", "user_id", "position", "created_at", "updated_at") VALUES (5, NULL, 7, '2026-02-05 10:26:50.804902', '2026-02-05 10:26:50.804902') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Load (0.2ms)[0m  [1m[34mSELECT "seats".* FROM "seats" WHERE "seats"."table_id" = 5 ORDER BY "seats"."position" ASC /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:55:in 'Enumerable#map'
+Completed 201 Created in 228ms (Views: 0.3ms | ActiveRecord: 35.9ms (23 queries, 1 cached) | GC: 0.0ms)
+
+
+Started POST "/api/tables" for 127.0.0.1 at 2026-02-05 05:30:42 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Processing by Api::TablesController#create as */*
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mUser Exists? (1.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."name" = 'Guest 681371' LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("name", "password_digest", "created_at", "updated_at") VALUES ('Guest 681371', '$2a$12$jjvA6QKYCEnlvKGVCO3maONBarulukAsaIgdikv8ztTO/OIiz7HUi', '2026-02-05 10:30:42.377107', '2026-02-05 10:30:42.377107') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mTRANSACTION (1.5ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:36:in 'Api::TablesController#ensure_user!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/models/table.rb:22:in 'block in Table#ensure_code'
+  [1m[36mTable Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "tables" WHERE "tables"."code" = 'G5C6RP' LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/models/table.rb:22:in 'block in Table#ensure_code'
+  [1m[36mCACHE Table Exists? (0.0ms)[0m  [1m[34mSELECT 1 AS one FROM "tables" WHERE "tables"."code" = 'G5C6RP' LIMIT 1[0m
+  ↳ app/controllers/api/tables_controller.rb:7:in 'Api::TablesController#create'
+  [1m[36mTable Create (0.2ms)[0m  [1m[32mINSERT INTO "tables" ("code", "seat_limit", "status", "created_at", "updated_at") VALUES ('G5C6RP', 7, 'lobby', '2026-02-05 10:30:42.387313', '2026-02-05 10:30:42.387313') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:7:in 'Api::TablesController#create'
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:7:in 'Api::TablesController#create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mTableMembership Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "table_memberships" WHERE "table_memberships"."user_id" = 6 AND "table_memberships"."table_id" = 6 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mTableMembership Create (0.3ms)[0m  [1m[32mINSERT INTO "table_memberships" ("table_id", "user_id", "created_at", "updated_at") VALUES (6, 6, '2026-02-05 10:30:42.396670', '2026-02-05 10:30:42.396670') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:9:in 'Api::TablesController#create'
+  [1m[36mSeat Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."table_id" = 6 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:43:in 'Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."position" = 1 AND "seats"."table_id" = 6 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Create (0.3ms)[0m  [1m[32mINSERT INTO "seats" ("table_id", "user_id", "position", "created_at", "updated_at") VALUES (6, NULL, 1, '2026-02-05 10:30:42.406718', '2026-02-05 10:30:42.406718') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."position" = 2 AND "seats"."table_id" = 6 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Create (0.2ms)[0m  [1m[32mINSERT INTO "seats" ("table_id", "user_id", "position", "created_at", "updated_at") VALUES (6, NULL, 2, '2026-02-05 10:30:42.411664', '2026-02-05 10:30:42.411664') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."position" = 3 AND "seats"."table_id" = 6 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Create (0.2ms)[0m  [1m[32mINSERT INTO "seats" ("table_id", "user_id", "position", "created_at", "updated_at") VALUES (6, NULL, 3, '2026-02-05 10:30:42.416359', '2026-02-05 10:30:42.416359') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."position" = 4 AND "seats"."table_id" = 6 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Create (0.2ms)[0m  [1m[32mINSERT INTO "seats" ("table_id", "user_id", "position", "created_at", "updated_at") VALUES (6, NULL, 4, '2026-02-05 10:30:42.421104', '2026-02-05 10:30:42.421104') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."position" = 5 AND "seats"."table_id" = 6 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Create (0.2ms)[0m  [1m[32mINSERT INTO "seats" ("table_id", "user_id", "position", "created_at", "updated_at") VALUES (6, NULL, 5, '2026-02-05 10:30:42.425658', '2026-02-05 10:30:42.425658') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."position" = 6 AND "seats"."table_id" = 6 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Create (0.2ms)[0m  [1m[32mINSERT INTO "seats" ("table_id", "user_id", "position", "created_at", "updated_at") VALUES (6, NULL, 6, '2026-02-05 10:30:42.430354', '2026-02-05 10:30:42.430354') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "seats" WHERE "seats"."position" = 7 AND "seats"."table_id" = 6 LIMIT 1 /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Create (0.2ms)[0m  [1m[32mINSERT INTO "seats" ("table_id", "user_id", "position", "created_at", "updated_at") VALUES (6, NULL, 7, '2026-02-05 10:30:42.435015', '2026-02-05 10:30:42.435015') RETURNING "id" /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mTRANSACTION (1.3ms)[0m  [1m[35mCOMMIT /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:46:in 'block in Api::TablesController#ensure_seats!'
+  [1m[36mSeat Load (0.2ms)[0m  [1m[34mSELECT "seats".* FROM "seats" WHERE "seats"."table_id" = 6 ORDER BY "seats"."position" ASC /*action='create',application='TmpTwentyOneSkeleton',controller='tables'*/[0m
+  ↳ app/controllers/api/tables_controller.rb:55:in 'Enumerable#map'
+Completed 201 Created in 224ms (Views: 0.1ms | ActiveRecord: 34.6ms (23 queries, 1 cached) | GC: 0.0ms)
+
+
