@@ -21,6 +21,17 @@
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+
+    <%# Load play.js only on the play page %>
+    <% if controller_name == "play" %>
+      <%= javascript_include_tag "play", defer: true %>
+    <% end %>
   </head>
 
   <body>

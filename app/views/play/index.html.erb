@@ -2,74 +2,118 @@
   <section class="hero">
     <div class="container">
       <h1 class="h1">TwentyOne</h1>
-      <p class="subhead">Web based blackjack backend + Rails UI.</p>
+      <p class="subhead">Realtime multiplayer TwentyOne — Rails backend + stub UI.</p>
 
       <div class="grid" style="padding-top: 22px;">
+        <!-- Auth -->
         <div class="card" style="grid-column: span 4;">
           <div class="cardBody">
             <h3 class="cardTitle">Auth</h3>
+            <p class="cardMeta">Register or login to get a JWT (stored in-memory for this stub).</p>
 
             <div style="display:grid; gap:10px; margin-top:10px;">
-              <input id="name" placeholder="name" style="padding:12px; border-radius:12px; border:1px solid var(--border); background:rgba(0,0,0,.25); color:var(--text);" />
-              <input id="password" placeholder="password" type="password" style="padding:12px; border-radius:12px; border:1px solid var(--border); background:rgba(0,0,0,.25); color:var(--text);" />
+              <input
+                id="name"
+                placeholder="name"
+                autocomplete="username"
+                style="padding:12px; border-radius:12px; border:1px solid var(--border); background:rgba(0,0,0,.25); color:var(--text);"
+              />
 
-              <div style="display:flex; gap:10px;">
-                <button id="register">Register</button>
-                <button id="login">Login</button>
+              <input
+                id="password"
+                placeholder="password"
+                type="password"
+                autocomplete="current-password"
+                style="padding:12px; border-radius:12px; border:1px solid var(--border); background:rgba(0,0,0,.25); color:var(--text);"
+              />
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button id="register" type="button">Register</button>
+                <button id="login" type="button">Login</button>
               </div>
 
-              <div class="cardMeta"><strong>Token:</strong> <span id="tokenStatus">none</span></div>
+              <div class="cardMeta">
+                <strong>Token:</strong>
+                <span id="tokenStatus">none</span>
+              </div>
             </div>
           </div>
         </div>
 
+        <!-- Table -->
         <div class="card" style="grid-column: span 4;">
           <div class="cardBody">
             <h3 class="cardTitle">Table</h3>
+            <p class="cardMeta">Create or join a table by code, then subscribe for live updates.</p>
 
             <div style="display:grid; gap:10px; margin-top:10px;">
-              <button id="createTable">Create Table</button>
+              <button id="createTable" type="button">Create Table</button>
 
               <div style="display:flex; gap:10px;">
-                <input id="tableCode" placeholder="table code" style="flex:1; padding:12px; border-radius:12px; border:1px solid var(--border); background:rgba(0,0,0,.25); color:var(--text);" />
-                <button id="joinTable">Join</button>
+                <input
+                  id="tableCode"
+                  placeholder="table code (e.g. PTZM73)"
+                  style="flex:1; padding:12px; border-radius:12px; border:1px solid var(--border); background:rgba(0,0,0,.25); color:var(--text);"
+                />
+                <button id="joinTable" type="button">Join</button>
               </div>
 
-              <div style="display:flex; gap:10px;">
-                <button id="subscribe">Subscribe</button>
-                <button id="startGame">Start</button>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button id="subscribe" type="button">Subscribe</button>
+                <button id="startGame" type="button">Start</button>
               </div>
 
-              <div style="display:flex; gap:10px;">
-                <input id="seatPos" placeholder="seat #" style="width:90px; padding:12px; border-radius:12px; border:1px solid var(--border); background:rgba(0,0,0,.25); color:var(--text);" />
-                <button id="claimSeat">Claim</button>
+              <div style="display:flex; gap:10px; align-items:center;">
+                <input
+                  id="seatPos"
+                  placeholder="seat #"
+                  style="width:90px; padding:12px; border-radius:12px; border:1px solid var(--border); background:rgba(0,0,0,.25); color:var(--text);"
+                />
+                <button id="claimSeat" type="button">Claim</button>
               </div>
 
-              <div class="cardMeta"><strong>Countdown:</strong> <span id="countdown">-</span></div>
+              <div class="cardMeta">
+                <strong>Countdown:</strong>
+                <span id="countdown">-</span>
+              </div>
             </div>
           </div>
         </div>
 
+        <!-- Actions -->
         <div class="card" style="grid-column: span 4;">
           <div class="cardBody">
             <h3 class="cardTitle">Actions</h3>
             <p class="cardMeta">Only works when it’s your turn.</p>
 
             <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
-              <button id="hit">Hit</button>
-              <button id="stand">Stand</button>
-              <button id="double">Double</button>
+              <button id="hit" type="button">Hit</button>
+              <button id="stand" type="button">Stand</button>
+              <button id="double" type="button">Double</button>
             </div>
           </div>
         </div>
 
+        <!-- Live state -->
         <div class="card" style="grid-column: span 12;">
           <div class="cardBody">
             <h3 class="cardTitle">Live State</h3>
-            <pre id="state" style="background:rgba(0,0,0,.35); border:1px solid var(--border); padding:14px; border-radius:16px; overflow:auto; min-height:380px; color:rgba(255,255,255,.9);"></pre>
+            <p class="cardMeta">This shows the latest websocket payload (dealer hole card hidden until finished).</p>
+
+            <pre
+              id="state"
+              style="background:rgba(0,0,0,.35); border:1px solid var(--border); padding:14px; border-radius:16px; overflow:auto; min-height:380px; color:rgba(255,255,255,.9);"
+            ></pre>
           </div>
         </div>
       </div>
     </div>
   </section>
 </main>
+
+<!--
+  These two scripts make wiring "guaranteed" without importmap/bundler issues:
+  - action_cable.js provides window.ActionCable
+  - play.js wires the DOM ids above to fetch() calls and websocket subscription
+-->
+<%= javascript_import_module_tag "play" %>

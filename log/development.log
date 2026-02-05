@@ -1414,3 +1414,198 @@ Processing by PlayController#index as HTML
 Completed 200 OK in 3ms (Views: 2.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.1ms)
 
 
+[dotenv] Set [36mJWT_SECRET[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/play" for 127.0.0.1 at 2026-02-05 08:36:27 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Processing by PlayController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering play/index.html.erb within layouts/application
+  Rendered play/index.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.8ms | GC: 0.0ms)
+Completed 200 OK in 11ms (Views: 7.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/.well-known/appspecific/com.chrome.devtools.json" for 127.0.0.1 at 2026-02-05 08:36:47 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/.well-known/appspecific/com.chrome.devtools.json"):
+  
+[dotenv] Set [36mJWT_SECRET[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/play" for 127.0.0.1 at 2026-02-05 08:43:43 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Processing by PlayController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering play/index.html.erb within layouts/application
+  Rendered play/index.html.erb within layouts/application (Duration: 0.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.5ms | GC: 0.0ms)
+Completed 200 OK in 11ms (Views: 7.6ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/.well-known/appspecific/com.chrome.devtools.json" for 127.0.0.1 at 2026-02-05 08:43:43 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/.well-known/appspecific/com.chrome.devtools.json"):
+  
+[dotenv] Set [36mJWT_SECRET[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/play" for 127.0.0.1 at 2026-02-05 08:47:04 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Processing by PlayController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering play/index.html.erb within layouts/application
+  Rendered play/index.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.4ms | GC: 0.0ms)
+Completed 200 OK in 11ms (Views: 7.5ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/.well-known/appspecific/com.chrome.devtools.json" for 127.0.0.1 at 2026-02-05 08:47:04 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/.well-known/appspecific/com.chrome.devtools.json"):
+  
+Started GET "/play" for 127.0.0.1 at 2026-02-05 08:47:31 -0500
+Processing by PlayController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering play/index.html.erb within layouts/application
+  Rendered play/index.html.erb within layouts/application (Duration: 0.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.6ms | GC: 0.0ms)
+Completed 200 OK in 3ms (Views: 2.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/Homesite_homepage_background.png" for 127.0.0.1 at 2026-02-05 08:47:31 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/Homesite_homepage_background.png"):
+  
+Started GET "/.well-known/appspecific/com.chrome.devtools.json" for 127.0.0.1 at 2026-02-05 08:47:36 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/.well-known/appspecific/com.chrome.devtools.json"):
+  
+Started POST "/api/auth/register" for 127.0.0.1 at 2026-02-05 08:47:47 -0500
+Processing by Api::AuthController#register as */*
+  Parameters: {"name" => "test8", "password" => "[FILTERED]", "auth" => {"name" => "test8", "password" => "[FILTERED]"}}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*action='register',application='TmpTwentyOneSkeleton',controller='auth'*/[0m
+  ↳ app/controllers/api/auth_controller.rb:11:in 'Api::AuthController#register'
+  [1m[36mUser Exists? (1.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."name" = 'test8' LIMIT 1 /*action='register',application='TmpTwentyOneSkeleton',controller='auth'*/[0m
+  ↳ app/controllers/api/auth_controller.rb:11:in 'Api::AuthController#register'
+  [1m[36mUser Create (1.5ms)[0m  [1m[32mINSERT INTO "users" ("name", "password_digest", "created_at", "updated_at") VALUES ('test8', '$2a$12$frORBji3bxemP28cPPWnA.e3cd9ht4NUAhBMYoq8VPrhg5MqXrjCe', '2026-02-05 13:47:47.288024', '2026-02-05 13:47:47.288024') RETURNING "id" /*action='register',application='TmpTwentyOneSkeleton',controller='auth'*/[0m
+  ↳ app/controllers/api/auth_controller.rb:11:in 'Api::AuthController#register'
+  [1m[36mTRANSACTION (2.0ms)[0m  [1m[35mCOMMIT /*action='register',application='TmpTwentyOneSkeleton',controller='auth'*/[0m
+  ↳ app/controllers/api/auth_controller.rb:11:in 'Api::AuthController#register'
+Completed 201 Created in 178ms (Views: 0.1ms | ActiveRecord: 13.8ms (2 queries, 0 cached) | GC: 1.1ms)
+
+
+Started POST "/api/auth/login" for 127.0.0.1 at 2026-02-05 08:47:54 -0500
+Processing by Api::AuthController#login as */*
+  Parameters: {"name" => "test8", "password" => "[FILTERED]", "auth" => {"name" => "test8", "password" => "[FILTERED]"}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."name" = 'test8' LIMIT 1 /*action='login',application='TmpTwentyOneSkeleton',controller='auth'*/[0m
+  ↳ app/controllers/api/auth_controller.rb:23:in 'Api::AuthController#login'
+Completed 200 OK in 145ms (Views: 0.1ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/tables" for 127.0.0.1 at 2026-02-05 08:47:57 -0500
+Processing by Api::TablesController#create as */*
+  Parameters: {"table" => {}}
+Completed 500 Internal Server Error in 0ms (ActiveRecord: 0.8ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+NoMethodError (undefined method 'strip' for an instance of Array):
+  
+app/controllers/api/base_controller.rb:35:in 'Api::BaseController#bearer_token'
+app/controllers/api/base_controller.rb:13:in 'Api::BaseController#authenticate_user!'
+[dotenv] Set [36mJWT_SECRET[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/play" for 127.0.0.1 at 2026-02-05 08:53:03 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Processing by PlayController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering play/index.html.erb within layouts/application
+  Rendered play/index.html.erb within layouts/application (Duration: 0.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.1ms | GC: 0.0ms)
+Completed 200 OK in 12ms (Views: 8.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/.well-known/appspecific/com.chrome.devtools.json" for 127.0.0.1 at 2026-02-05 08:53:03 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/.well-known/appspecific/com.chrome.devtools.json"):
+  
+Started POST "/api/auth/login" for 127.0.0.1 at 2026-02-05 08:53:26 -0500
+Processing by Api::AuthController#login as */*
+  Parameters: {"name" => "test1", "password" => "[FILTERED]", "auth" => {"name" => "test1", "password" => "[FILTERED]"}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."name" = 'test1' LIMIT 1 /*action='login',application='TmpTwentyOneSkeleton',controller='auth'*/[0m
+  ↳ app/controllers/api/auth_controller.rb:23:in 'Api::AuthController#login'
+Completed 200 OK in 161ms (Views: 0.1ms | ActiveRecord: 5.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/tables" for 127.0.0.1 at 2026-02-05 08:53:28 -0500
+Processing by Api::TablesController#create as */*
+  Parameters: {"table" => {}}
+Completed 500 Internal Server Error in 1ms (ActiveRecord: 0.8ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+  
+NoMethodError (undefined method 'strip' for an instance of Array):
+  
+app/controllers/api/base_controller.rb:35:in 'Api::BaseController#bearer_token'
+app/controllers/api/base_controller.rb:13:in 'Api::BaseController#authenticate_user!'
+[dotenv] Set [36mJWT_SECRET[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/play" for 127.0.0.1 at 2026-02-05 08:55:02 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Processing by PlayController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering play/index.html.erb within layouts/application
+  Rendered play/index.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.8ms | GC: 0.0ms)
+Completed 200 OK in 12ms (Views: 8.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/.well-known/appspecific/com.chrome.devtools.json" for 127.0.0.1 at 2026-02-05 08:55:02 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/.well-known/appspecific/com.chrome.devtools.json"):
+  
+Started POST "/api/auth/login" for 127.0.0.1 at 2026-02-05 08:55:06 -0500
+  
+NoMethodError (undefined method 'respond_to' for class Api::BaseController):
+  
+app/controllers/api/base_controller.rb:5:in '<class:BaseController>'
+app/controllers/api/base_controller.rb:2:in '<module:Api>'
+app/controllers/api/base_controller.rb:1:in '<main>'
+app/controllers/api/auth_controller.rb:2:in '<module:Api>'
+app/controllers/api/auth_controller.rb:1:in '<main>'
+Started GET "/play" for 127.0.0.1 at 2026-02-05 08:57:14 -0500
+Processing by PlayController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering play/index.html.erb within layouts/application
+  Rendered play/index.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.0ms | GC: 0.6ms)
+Completed 200 OK in 4ms (Views: 3.8ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.8ms)
+
+
+Started GET "/.well-known/appspecific/com.chrome.devtools.json" for 127.0.0.1 at 2026-02-05 08:57:14 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/.well-known/appspecific/com.chrome.devtools.json"):
+  
+[dotenv] Set [36mJWT_SECRET[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/play" for 127.0.0.1 at 2026-02-05 08:57:19 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Processing by PlayController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering play/index.html.erb within layouts/application
+  Rendered play/index.html.erb within layouts/application (Duration: 0.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.9ms | GC: 0.0ms)
+Completed 200 OK in 12ms (Views: 8.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/.well-known/appspecific/com.chrome.devtools.json" for 127.0.0.1 at 2026-02-05 08:57:19 -0500
+  
+ActionController::RoutingError (No route matches [GET] "/.well-known/appspecific/com.chrome.devtools.json"):
+  
+Started POST "/api/auth/login" for 127.0.0.1 at 2026-02-05 08:57:21 -0500
+Processing by Api::AuthController#login as */*
+  Parameters: {"name" => "test1", "password" => "[FILTERED]", "auth" => {"name" => "test1", "password" => "[FILTERED]"}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."name" = 'test1' LIMIT 1 /*action='login',application='TmpTwentyOneSkeleton',controller='auth'*/[0m
+  ↳ app/controllers/api/auth_controller.rb:23:in 'Api::AuthController#login'
+Completed 200 OK in 162ms (Views: 0.1ms | ActiveRecord: 5.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+

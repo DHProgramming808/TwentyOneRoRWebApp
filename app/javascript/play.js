@@ -1,4 +1,4 @@
-import consumer from "@rails/actioncable";
+import { createConsumer } from "@rails/actioncable";
 
 let jwtToken = null;
 let subscription = null;
@@ -7,9 +7,18 @@ let countdownTimer = null;
 
 function $(id) { return document.getElementById(id); }
 
+function requireEl(id) {
+  const el = $(id);
+  if (!el) {
+    console.error(`[play] Missing element with id="${id}"`);
+    throw new Error(`Missing element: ${id}`);
+  }
+  return el;
+}
+
 function setToken(token) {
   jwtToken = token;
-  $("tokenStatus").textContent = token ? "set" : "none";
+  requireEl("tokenStatus").textContent = token ? "set" : "none";
 }
 
 function authHeaders(json = false) {
@@ -19,28 +28,9 @@ function authHeaders(json = false) {
   return headers;
 }
 
-function render(obj) {
-  latestPayload = obj;
-  $("state").textContent = JSON.stringify(obj, null, 2);
-  updateCountdown();
-}
-
-function updateCountdown() {
-  if (!latestPayload?.payload?.game?.turn_ends_at) {
-    $("countdown").textContent = "-";
-    return;
-  }
-
-  const end = Date.parse(latestPayload.payload.game.turn_ends_at);
-  const now = Date.now();
-  const sec = Math.max(0, Math.ceil((end - now) / 1000));
-  $("countdown").textContent = `${sec}s`;
-
-  if (countdownTimer) clearTimeout(countdownTimer);
-  countdownTimer = setTimeout(updateCountdown, 250);
-}
-
 async function postJson(path, body) {
+  console.log("[play] POST", path, body);
+
   const res = await fetch(path, {
     method: "POST",
     headers: authHeaders(true),
@@ -52,20 +42,46 @@ async function postJson(path, body) {
   try { data = JSON.parse(text); } catch { data = { raw: text }; }
 
   if (!res.ok) {
+    console.error("[play] error", res.status, data);
     alert(`Error ${res.status}: ${JSON.stringify(data)}`);
     throw new Error(`HTTP ${res.status}`);
   }
+
   return data;
 }
 
+function render(wsMessage) {
+  // wsMessage is { type: "...", payload: {...} }
+  latestPayload = wsMessage;
+  requireEl("state").textContent = JSON.stringify(wsMessage, null, 2);
+  updateCountdown();
+}
+
+function updateCountdown() {
+  const turnEndsAt = latestPayload?.payload?.game?.turn_ends_at;
+  if (!turnEndsAt) {
+    requireEl("countdown").textContent = "-";
+    return;
+  }
+
+  const end = Date.parse(turnEndsAt);
+  const sec = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+  requireEl("countdown").textContent = `${sec}s`;
+
+  if (countdownTimer) clearTimeout(countdownTimer);
+  countdownTimer = setTimeout(updateCountdown, 250);
+}
+
 function ensureSubscribed(code) {
+  const consumer = createConsumer("/cable");
+
   if (subscription) subscription.unsubscribe();
 
   subscription = consumer.subscriptions.create(
     { channel: "TableChannel", code },
     {
       received(data) {
-        // data is { type: "...", payload: {...} }
+        console.log("[play] ws received", data);
         render(data);
       }
     }
@@ -73,69 +89,74 @@ function ensureSubscribed(code) {
 }
 
 function wire() {
-  $("register").onclick = async () => {
-    const name = $("name").value.trim();
-    const password = $("password").value;
+  console.log("[play] wiring UI...");
 
+  const nameEl = requireEl("name");
+  const passEl = requireEl("password");
+  const codeEl = requireEl("tableCode");
+  const seatEl = requireEl("seatPos");
+
+  requireEl("register").onclick = async () => {
+    const name = nameEl.value.trim();
+    const password = passEl.value;
     const data = await postJson("/api/auth/register", { name, password });
     setToken(data.token);
     alert(`Registered as ${data.user?.name ?? name}`);
   };
 
-  $("login").onclick = async () => {
-    const name = $("name").value.trim();
-    const password = $("password").value;
-
+  requireEl("login").onclick = async () => {
+    const name = nameEl.value.trim();
+    const password = passEl.value;
     const data = await postJson("/api/auth/login", { name, password });
     setToken(data.token);
     alert(`Logged in as ${data.user?.name ?? name}`);
   };
 
-  $("createTable").onclick = async () => {
+  requireEl("createTable").onclick = async () => {
     const data = await postJson("/api/tables", {});
-    $("tableCode").value = data.code;
+    codeEl.value = data.code;
     alert(`Table created: ${data.code}`);
   };
 
-  $("joinTable").onclick = async () => {
-    const code = $("tableCode").value.trim().toUpperCase();
+  requireEl("joinTable").onclick = async () => {
+    const code = codeEl.value.trim().toUpperCase();
     await postJson("/api/tables/join", { code });
     alert(`Joined ${code}`);
   };
 
-  $("subscribe").onclick = () => {
-    const code = $("tableCode").value.trim().toUpperCase();
+  requireEl("subscribe").onclick = () => {
+    const code = codeEl.value.trim().toUpperCase();
     ensureSubscribed(code);
     alert(`Subscribed to ${code}`);
   };
 
-  $("claimSeat").onclick = async () => {
-    const code = $("tableCode").value.trim().toUpperCase();
-    const pos = $("seatPos").value.trim();
+  requireEl("claimSeat").onclick = async () => {
+    const code = codeEl.value.trim().toUpperCase();
+    const pos = seatEl.value.trim();
     await postJson(`/api/tables/${code}/seats/${pos}/claim`, {});
-    alert(`Claimed seat ${pos} (if available)`);
   };
 
-  $("startGame").onclick = async () => {
-    const code = $("tableCode").value.trim().toUpperCase();
+  requireEl("startGame").onclick = async () => {
+    const code = codeEl.value.trim().toUpperCase();
     await postJson(`/api/tables/${code}/start`, {});
-    alert("Game started");
   };
 
-  $("hit").onclick = async () => {
-    const code = $("tableCode").value.trim().toUpperCase();
+  requireEl("hit").onclick = async () => {
+    const code = codeEl.value.trim().toUpperCase();
     await postJson(`/api/tables/${code}/action`, { action: "hit" });
   };
 
-  $("stand").onclick = async () => {
-    const code = $("tableCode").value.trim().toUpperCase();
+  requireEl("stand").onclick = async () => {
+    const code = codeEl.value.trim().toUpperCase();
     await postJson(`/api/tables/${code}/action`, { action: "stand" });
   };
 
-  $("double").onclick = async () => {
-    const code = $("tableCode").value.trim().toUpperCase();
+  requireEl("double").onclick = async () => {
+    const code = codeEl.value.trim().toUpperCase();
     await postJson(`/api/tables/${code}/action`, { action: "double" });
   };
+
+  console.log("[play] UI wired.");
 }
 
 document.addEventListener("DOMContentLoaded", wire);

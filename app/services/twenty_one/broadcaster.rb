@@ -5,11 +5,11 @@ module TwentyOne
     def self.broadcast_table!(table)
       ActionCable.server.broadcast(
         "table:#{table.code}",
-        {
-          type: "table_update",
-          payload: serialize(table)
-        }
+        { type: "table_update", payload: serialize(table) }
       )
+    rescue StandardError => e
+      # Don't ever break the request because websockets failed
+      Rails.logger.error("[TwentyOne::Broadcaster] broadcast failed: #{e.class}: #{e.message}")
     end
 
     def self.serialize(table)
@@ -28,11 +28,17 @@ module TwentyOne
 
       return base.merge(game: nil) if game.nil?
 
-      state = game.state
+      state = game.state || {}
       dealer_cards = state["dealer"] || []
       revealed = (game.phase == "finished")
 
-      masked_dealer_cards = mask_dealer_cards(dealer_cards, revealed: revealed)
+      masked_dealer_cards =
+        if revealed || dealer_cards.length <= 1
+          dealer_cards
+        else
+          [dealer_cards.first, "??"] + dealer_cards.drop(2)
+        end
+
       dealer_total = revealed ? TwentyOne::Engine.hand_total(dealer_cards) : nil
 
       base.merge(
@@ -40,10 +46,7 @@ module TwentyOne
           phase: game.phase,
           current_position: game.current_position,
           turn_ends_at: game.turn_ends_at&.iso8601,
-          dealer: {
-            cards: masked_dealer_cards,
-            total: dealer_total
-          },
+          dealer: { cards: masked_dealer_cards, total: dealer_total },
           players: (state["players"] || {}).map do |pos, cards|
             {
               position: pos.to_i,
@@ -56,12 +59,5 @@ module TwentyOne
         }
       )
     end
-
-    def self.mask_dealer_cards(cards, revealed:)
-      return cards if revealed
-      return cards if cards.length <= 1
-      [cards.first, "??"] + cards.drop(2)
-    end
-    private_class_method :mask_dealer_cards
   end
 end
