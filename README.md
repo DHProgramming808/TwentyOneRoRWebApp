@@ -1,24 +1,20 @@
-# README
+# TwentyOneRoRWebApp
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A Ruby on Rails implementation of **TwentyOne** (Blackjack).
 
-Things you may want to cover:
+## Status
+Backend-first build.
+Rails app regenerated cleanly and Git history reconciled.
 
-* Ruby version
+Planned:
+- Multiplayer tables via join code
+- Standard TwentyOne rules
+- Realtime gameplay with Action Cable
+- 10-second action timer per player
+- Rails-based frontend (later)
 
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+## Development
+- Ruby: 3.x
+- Rails: 8.x
+- Database: PostgreSQL
+- Realtime: Action Cable + Redis
