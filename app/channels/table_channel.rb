@@ -1,9 +1,10 @@
 class TableChannel < ApplicationCable::Channel
   def subscribed
-    # stream_from "some_channel"
+    code = params.fetch("code").to_s.upcase
+    stream_from "table:#{code}"
   end
 
   def unsubscribed
-    # Any cleanup needed when channel is unsubscribed
+    # no-op
   end
 end

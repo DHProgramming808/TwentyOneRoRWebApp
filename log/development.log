@@ -1362,3 +1362,20 @@ Completed 200 OK in 163ms (Views: 0.1ms | ActiveRecord: 5.4ms (1 query, 0 cached
 
 [dotenv] Set [36mJWT_SECRET[0m
 [dotenv] Loaded [33m.env[0m
+[dotenv] Set [36mJWT_SECRET[0m
+[dotenv] Loaded [33m.env[0m
+[dotenv] Set [36mJWT_SECRET[0m
+[dotenv] Loaded [33m.env[0m
+[dotenv] Set [36mJWT_SECRET[0m
+[dotenv] Loaded [33m.env[0m
+[dotenv] Set [36mJWT_SECRET[0m
+[dotenv] Loaded [33m.env[0m
+[dotenv] Set [36mJWT_SECRET[0m
+[dotenv] Loaded [33m.env[0m
+[dotenv] Set [36mJWT_SECRET[0m
+[dotenv] Loaded [33m.env[0m
+Started HEAD "/cable" for ::1 at 2026-02-05 08:16:27 -0500
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='TmpTwentyOneSkeleton'*/[0m
+Started HEAD "/cable"[non-WebSocket] for ::1 at 2026-02-05 08:16:27 -0500
+Failed to upgrade to WebSocket (REQUEST_METHOD: HEAD, HTTP_CONNECTION: , HTTP_UPGRADE: )
+Finished "/cable"[non-WebSocket] for ::1 at 2026-02-05 08:16:27 -0500

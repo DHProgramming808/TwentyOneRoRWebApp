@@ -1,17 +1,17 @@
 module TableSerialization
-  private
+    private
 
-  def serialize_table(table)
-    {
-      code: table.code,
-      seat_limit: table.seat_limit,
-      status: table.status,
-      seats: table.seats.order(:position).map do |seat|
+    def serialize_table(table)
         {
-          position: seat.position,
-          user: seat.user&.name
+        code: table.code,
+        seat_limit: table.seat_limit,
+        status: table.status,
+        seats: table.seats.order(:position).map do |seat|
+            {
+            position: seat.position,
+            user: seat.user&.name
+            }
+        end
         }
-      end
-    }
-  end
+    end
 end
